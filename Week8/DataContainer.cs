@@ -11,6 +11,13 @@ public class DataContainer<T> where T : DataItem
 
     public long GetTotalSize()
     {
-        throw new NotImplementedException();
+        long totalSize = 0;
+
+        foreach (T item in _items)
+        {
+            totalSize += item.GetSize();
+        }
+
+        return totalSize;
     }
 }
